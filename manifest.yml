@@ -21,6 +21,4 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  # PLACEHOLDER — replaced automatically by `forge register` after login.
-  # Do not deploy with this id; see SUBMISSION.md step 3.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/72a305c0-bebe-4d43-b364-2c78268b5b2d
