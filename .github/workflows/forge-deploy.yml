@@ -1,0 +1,46 @@
+name: Forge Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      - name: Install Forge CLI
+        run: npm install -g @forge/cli@16.2.0
+
+      - name: Register Forge app if placeholder
+        run: |
+          if grep -q "00000000-0000-0000-0000-000000000000" manifest.yml; then
+            forge register --non-interactive --accept-terms --personal issue-context-brief
+          else
+            echo "Manifest already has a registered app ID; skipping forge register."
+          fi
+
+      - name: Forge lint
+        run: forge lint
+
+      - name: Forge deploy to production
+        run: forge deploy -e production --non-interactive
+
+      - name: Forge install to production
+        run: forge install --site vanohunter26.atlassian.net --product jira -e production --confirm-scopes --non-interactive
