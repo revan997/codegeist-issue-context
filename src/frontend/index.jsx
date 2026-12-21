@@ -9,6 +9,7 @@ import ForgeReconciler, {
   SectionMessage,
   Spinner,
   Stack,
+  Strong,
   Text,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
@@ -25,7 +26,7 @@ function Row({ label, children }) {
   return (
     <Inline space="space.100" alignBlock="center">
       <Text>
-        <strong>{label}:</strong>
+        <Strong>{label}:</Strong>
       </Text>
       {children}
     </Inline>
@@ -120,7 +121,7 @@ function Brief({ data }) {
       <Stack space="space.050">
         <Heading as="h4">Latest comment ({data.commentTotal} total)</Heading>
         {data.lastComment ? (
-          <>
+          <Stack space="space.050">
             <Text>
               {data.lastComment.author}
               {data.lastComment.daysAgo === null
@@ -130,7 +131,7 @@ function Brief({ data }) {
                   : ` · ${data.lastComment.daysAgo} day(s) ago`}
             </Text>
             <Text>{data.lastComment.excerpt || '(no text)'}</Text>
-          </>
+          </Stack>
         ) : (
           <Text>No comments yet.</Text>
         )}
