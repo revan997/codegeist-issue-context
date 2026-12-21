@@ -31,10 +31,20 @@ jobs:
       - name: Configure Forge CLI
         run: forge settings set usage-analytics false
 
+      - name: Ensure Forge Developer Space
+        run: |
+          spaces="$(forge developer-spaces list --json || true)"
+          echo "$spaces"
+          if printf '%s' "$spaces" | grep -Eq '"(id|developerSpaceId)"[[:space:]]*:'; then
+            echo "Developer Space already exists."
+          else
+            forge developer-spaces create --non-interactive "Vano Hunter"
+          fi
+
       - name: Register Forge app if placeholder
         run: |
           if grep -q "00000000-0000-0000-0000-000000000000" manifest.yml; then
-            forge register --non-interactive --accept-terms --personal issue-context-brief
+            forge register --non-interactive --accept-terms issue-context-brief
           else
             echo "Manifest already has a registered app ID; skipping forge register."
           fi
