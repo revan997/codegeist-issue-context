@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: issue-context-brief-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Issue Context Brief
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # PLACEHOLDER — replaced automatically by `forge register` after login.
+  # Do not deploy with this id; see SUBMISSION.md step 3.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

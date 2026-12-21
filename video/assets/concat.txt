@@ -1,0 +1,13 @@
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-1.png'
+duration 14
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-2.png'
+duration 20
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-3.png'
+duration 26
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-4.png'
+duration 24
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-5.png'
+duration 24
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-6.png'
+duration 22
+file '/home/hatch/workspace/hackathons/codegeist/video/assets/slide-6.png'

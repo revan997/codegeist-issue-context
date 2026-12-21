@@ -1,0 +1,71 @@
+{
+ "key": "DEMO-42",
+ "summary": "Checkout retry flow",
+ "issueType": "Task",
+ "project": "Demo",
+ "status": "In Progress",
+ "statusCategory": "indeterminate",
+ "isDone": false,
+ "assignee": null,
+ "reporter": "Ben",
+ "priority": "High",
+ "labels": [
+  "checkout",
+  "payments"
+ ],
+ "dueDate": "2026-12-20",
+ "dueInDays": -2,
+ "createdDaysAgo": 20,
+ "updatedDaysAgo": 9,
+ "commentTotal": 3,
+ "lastComment": {
+  "author": "Ada",
+  "created": "2026-12-12T10:00:00Z",
+  "daysAgo": 9,
+  "excerpt": "Still waiting on the payments API contract before I can finish the retry logic."
+ },
+ "blockedBy": [
+  {
+   "key": "DEMO-7",
+   "summary": "Payments API ready",
+   "status": "To Do"
+  }
+ ],
+ "blocks": [],
+ "subtasks": {
+  "total": 2,
+  "open": 1
+ },
+ "attention": {
+  "score": 100,
+  "level": "Critical",
+  "reasons": [
+   {
+    "points": 40,
+    "label": "Overdue by 2 day(s)"
+   },
+   {
+    "points": 25,
+    "label": "Blocked by DEMO-7"
+   },
+   {
+    "points": 20,
+    "label": "Unassigned"
+   },
+   {
+    "points": 12,
+    "label": "High priority"
+   },
+   {
+    "points": 10,
+    "label": "No update for 9 days"
+   },
+   {
+    "points": 10,
+    "label": "1 open subtask(s) with the deadline near"
+   }
+  ]
+ },
+ "nextStep": "Chase the blocker DEMO-7 (To Do) first.",
+ "generatedAt": "2026-12-21T12:00:00.000Z"
+}
